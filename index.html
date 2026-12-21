@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MBTI 人格测试</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:#0b1020;color:#eef2ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:center;padding:16px;position:relative}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(80px);opacity:.55;z-index:0;pointer-events:none}
+body::before{width:60vw;height:60vw;left:-15vw;top:-10vw;background:radial-gradient(circle,#4f46e5,transparent 70%);animation:d1 14s ease-in-out infinite alternate}
+body::after{width:55vw;height:55vw;right:-18vw;bottom:-12vw;background:radial-gradient(circle,#db2777,transparent 70%);animation:d2 16s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(8vw,10vh) scale(1.15)}}
+@keyframes d2{to{transform:translate(-8vw,-8vh) scale(1.2)}}
+.app{width:100%;max-width:480px;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:16px 0}
+.card{background:rgba(22,30,58,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(129,140,248,.28);border-radius:22px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.brand{text-align:center;font-size:2.1rem;line-height:1;margin-bottom:10px;animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+h1{font-size:1.55rem;margin:0 0 6px;font-weight:800;letter-spacing:1px;text-align:center;background:linear-gradient(90deg,#818cf8,#f472b6,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.sub{text-align:center;color:#94a3b8;font-size:.86rem;margin-bottom:18px}
+.desc{color:#cbd5e1;font-size:.92rem;line-height:1.75;margin-bottom:18px}
+.small{font-size:.78rem;color:#94a3b8;line-height:1.6;margin-top:14px}
+.tiers{display:flex;flex-direction:column;gap:12px}
+.tier{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;color:#e2e8f0;background:rgba(15,23,42,.65);border:1px solid rgba(129,140,248,.25);border-radius:16px;padding:16px;cursor:pointer;transition:transform .12s,border-color .2s,box-shadow .2s}
+.tier:active{transform:scale(.98);border-color:#818cf8;box-shadow:0 0 20px rgba(129,140,248,.3)}
+.tier b{font-size:1.02rem;color:#fff}
+.tier span{font-size:.8rem;color:#94a3b8}
+.tier.pro{border-color:rgba(244,114,182,.35);background:linear-gradient(135deg,rgba(79,70,229,.22),rgba(219,39,119,.16))}
+.btn{display:block;width:100%;color:#fff;border:none;border-radius:14px;padding:15px;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:1px;background:linear-gradient(135deg,#4f46e5,#7c3aed 50%,#db2777);background-size:200% 200%;animation:grad 4s ease infinite;box-shadow:0 8px 24px rgba(79,70,229,.4);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.btn.ghost{background:rgba(148,163,184,.08);color:#94a3b8;border:1px solid rgba(148,163,184,.25);box-shadow:none;animation:none;margin-top:10px}
+.progress-wrap{margin-bottom:18px}
+.progress-track{height:8px;background:rgba(15,23,42,.7);border-radius:99px;overflow:hidden;border:1px solid rgba(129,140,248,.18)}
+.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#818cf8,#f472b6);box-shadow:0 0 12px rgba(129,140,248,.7);transition:width .3s ease}
+.progress-text{font-size:.8rem;color:#94a3b8;margin-top:8px;text-align:right}
+.q-text{font-size:1.13rem;line-height:1.65;font-weight:700;margin:4px 0 20px;min-height:2.6em}
+.q-enter{animation:qin .28s ease both}
+@keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.option{display:block;width:100%;text-align:left;color:#e2e8f0;background:rgba(15,23,42,.65);border:1px solid rgba(129,140,248,.22);border-radius:14px;padding:15px 16px;font-size:.98rem;line-height:1.5;cursor:pointer;margin-bottom:12px;position:relative;overflow:hidden;transition:transform .12s,border-color .2s,background .2s,box-shadow .2s}
+.option:active{transform:scale(.98);background:rgba(30,41,84,.9);border-color:#818cf8;box-shadow:0 0 18px rgba(129,140,248,.35)}
+.option .tag{display:inline-block;font-size:.72rem;color:#818cf8;margin-right:8px;border:1px solid rgba(129,140,248,.4);border-radius:6px;padding:1px 6px}
+.ad-title{text-align:center;font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.ad-sub{text-align:center;color:#94a3b8;font-size:.86rem;margin-bottom:18px}
+.ad-box{border:2px dashed rgba(129,140,248,.45);border-radius:16px;padding:20px 16px;background:rgba(15,23,42,.55);text-align:center;margin-bottom:16px}
+.ad-label{font-size:.72rem;color:#818cf8;letter-spacing:3px;margin-bottom:10px}
+.ad-hint{font-size:.85rem;color:#94a3b8;margin-bottom:10px}
+.math-q{font-size:1.7rem;font-weight:800;color:#e2e8f0;letter-spacing:2px;margin:8px 0 4px;text-shadow:0 0 18px rgba(129,140,248,.5)}
+.math-input{width:100%;background:rgba(15,23,42,.85);border:1px solid rgba(129,140,248,.3);border-radius:12px;padding:14px;font-size:1.25rem;color:#fff;text-align:center;outline:none;margin-bottom:12px;-webkit-appearance:none}
+.math-input:focus{border-color:#818cf8;box-shadow:0 0 14px rgba(129,140,248,.4)}
+.ad-feedback{color:#f87171;font-size:.88rem;text-align:center;min-height:1.4em;margin-bottom:8px}
+.result-hero{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:8px}
+.avatar-wrap{width:124px;height:124px;border-radius:50%;overflow:hidden;box-shadow:0 0 36px rgba(129,140,248,.45);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+.avatar-wrap svg{display:block;width:100%;height:100%}
+.result-type{display:flex;gap:4px;justify-content:center;font-size:2.8rem;font-weight:900;letter-spacing:2px;margin:6px 0 2px}
+.result-type span{background:linear-gradient(180deg,#fff,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent;animation:lp .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes lp{from{opacity:0;transform:translateY(18px) scale(.5)}to{opacity:1;transform:translateY(0) scale(1)}}
+.result-name{text-align:center;font-size:1.15rem;color:#e2e8f0;margin-bottom:14px;font-weight:600}
+.result-desc{color:#cbd5e1;font-size:.95rem;line-height:1.8;margin-bottom:18px;background:rgba(15,23,42,.5);border-radius:14px;padding:14px 16px;border-left:3px solid #818cf8}
+.sec{background:rgba(15,23,42,.42);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.sec h3{margin:0 0 8px;font-size:.92rem;color:#a5b4fc}
+.sec p{margin:0;color:#cbd5e1;font-size:.9rem;line-height:1.7}
+.sec ul{margin:0;padding-left:18px;color:#cbd5e1;font-size:.9rem;line-height:1.8}
+.dim-row{margin-bottom:14px}
+.dim-label{display:flex;justify-content:space-between;font-size:.85rem;color:#94a3b8;margin-bottom:6px}
+.dim-label b{color:#e2e8f0}
+.dim-bar{height:9px;background:rgba(15,23,42,.8);border-radius:99px;overflow:hidden}
+.dim-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#818cf8);transition:width .8s cubic-bezier(.2,.8,.3,1)}
+.dim-note{font-size:.76rem;color:#7f8db3;margin-top:5px;line-height:1.5}
+.notice{background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.22);border-radius:12px;padding:10px 12px;color:#a5b4fc;font-size:.8rem;line-height:1.65;margin:12px 0}
+.notice.small{color:#7f8db3;border-color:rgba(148,163,184,.18);background:rgba(15,23,42,.4)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="startPage" class="card">
+    <div class="brand">🧠✨</div>
+    <h1>MBTI 人格测试</h1>
+    <div class="sub">选一个版本 · 题越多越准</div>
+    <div class="tiers">
+      <button class="tier" data-tier="quick"><b>极速版 · 16 题</b><span>约 1 分钟 · 方向参考，适合先试试</span></button>
+      <button class="tier" data-tier="standard"><b>标准版 · 52 题</b><span>约 3–4 分钟 · 推荐，多数人选这个</span></button>
+      <button class="tier pro" data-tier="pro"><b>专业版 · 93 题</b><span>约 8–10 分钟 · 更稳更细，报告最全</span></button>
+    </div>
+    <div class="small">题库参考 MBTI 理论框架自编，非官方版本；结果仅供自我探索与娱乐参考，不作临床诊断。</div>
+  </div>
+
+  <div id="quizPage" class="card hide">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">1 / 16</div>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <button class="option" id="optA"></button>
+    <button class="option" id="optB"></button>
+  </div>
+
+  <div id="adPage" class="card hide">
+    <div class="ad-title">解锁完整报告</div>
+    <div class="ad-sub">完成下方验证即可查看结果</div>
+    <div class="ad-box">
+      <div class="ad-label">广 告 位</div>
+      <div class="ad-hint">（暂以数学题代替广告）</div>
+      <div class="math-q" id="mathQuestion">加载中…</div>
+    </div>
+    <input class="math-input" id="mathInput" type="number" inputmode="numeric" placeholder="输入答案">
+    <div class="ad-feedback" id="adFeedback"></div>
+    <button class="btn" id="submitMathBtn" disabled>提交并解锁 ✦</button>
+    <button class="btn ghost" id="adHomeBtn">放弃，返回首页</button>
+  </div>
+
+  <div id="resultPage" class="card hide">
+    <div class="result-hero">
+      <div class="avatar-wrap" id="avatarWrap"></div>
+      <div class="result-type" id="resultType"></div>
+    </div>
+    <div class="result-name" id="resultName"></div>
+    <div class="result-desc" id="resultDesc"></div>
+    <div id="extraReport"></div>
+    <div id="dimBars"></div>
+    <div class="notice" id="tierWarning"></div>
+    <div class="notice small" id="disclaimer"></div>
+    <button class="btn" id="againBtn">再测一次 ↻</button>
+    <button class="btn ghost" id="homeBtn">返回首页</button>
+  </div>
+</div>
+
+<script>
+// 题目只放题干和选项；维度/正反向/计分全在服务端
+const RAW = [
+// EI 1-24
+'参加聚会时，你通常？|主动和陌生人聊天|和熟悉的人待在一起',
+'忙了一周，周末你更想？|在家独处|出去见朋友',
+'在群里讨论问题，你更倾向于？|先说出来再想|想清楚再说',
+'认识新朋友对你来说？|需要一点时间|轻松愉快',
+'你更喜欢的工作方式？|团队协作|独立完成',
+'电话响起时，你通常？|犹豫一下再决定|直接接起来聊',
+'休息时你更常？|找人聊聊|自己静一静',
+'进入一个陌生场合，你通常？|先观察，等别人来聊|主动介绍自己',
+'整理想法时，你更常？|先写下来|边说边理',
+'周末有半天空闲，你更想？|约人出门|宅家恢复',
+'遇到难题时，你更倾向？|自己先琢磨|找人讨论',
+'在热闹的人群里，你通常？|越聊越有劲|待久了想撤',
+'联系朋友时，你更偏好？|文字消息|直接通话',
+'到了新环境，你通常？|很快熟络|先观察一阵',
+'情绪不好时，你更常？|先自己消化|找人说一说',
+'聚会结束时，你通常？|意犹未尽|松一口气',
+'你的朋友结构更接近？|圈子小但深|朋友广而多',
+'开会时，你更常？|被点到才说|主动抢话',
+'旅行时你更喜欢？|结伴热闹|独自清静',
+'被人忽视时，你更倾向？|想参与进去|无所谓',
+'线上开会时，你？|开摄像头有压力|很自然',
+'进入陌生群聊，你通常？|先冒泡|潜水观察',
+'情绪低落时，你更想？|独处充电|出去见人',
+'社交活动结束后，你通常？|还很兴奋|感到疲惫',
+// SN 25-48
+'学习新东西时，你更关注？|具体步骤和细节|整体概念和原理',
+'你更相信？|直觉和灵感|亲眼所见的事实',
+'做事时你更倾向于？|按已有方法做|尝试新方法',
+'你更容易记住？|大致的印象和感觉|具体的事情和数字',
+'别人更常说你？|务实靠谱|有想象力',
+'你更喜欢？|开放有弹性的任务|明确具体的说明',
+'看完一部电影，你更常聊？|剧情和细节|寓意和联想',
+'学新软件时，你通常？|先理解原理|先看操作步骤',
+'看问题时，你更常？|先抓本质|先看现状',
+'创作或画画时，你更偏向？|爱抽象想象|忠于实物',
+'规划未来时，你更关注？|有哪些可能|是否可行',
+'闲聊时你更喜欢？|聊具体的事|聊概念和想法',
+'解决问题时，你更常？|按经验来|找新规律',
+'去陌生地方，你更靠？|大概方向感|地标和路牌',
+'读长文章时，你先看？|结论和框架|逐段细节',
+'你的想法更常？|天马行空|围绕现实',
+'面对细节，你？|容易漏掉|记得很牢',
+'面对规则，你更常？|按常规来|想改一改',
+'介绍产品时，你更爱讲？|功能参数|理念愿景',
+'做选择时，你更偏向？|稳妥实际|新鲜探索',
+'解释问题时，你更爱？|打比方|举实例',
+'看一件事，你更常问？|怎么做|为什么',
+'做手工时，你更常？|按图做|自己改',
+'理解别人时，你更看？|表面行为|深层动机',
+// TF 49-71
+'做决定时你更看重？|逻辑和利弊|感受和影响',
+'朋友向你倾诉，你更常？|先安慰他|帮他想办法',
+'别人不同意你时，你更倾向？|讲道理争清楚|照顾气氛不争论',
+'你更欣赏？|体贴温暖|公正果断',
+'批评别人时，你更注意？|说清楚问题|别伤到对方',
+'团队有分歧时，你觉得？|该讲和谐|该讲对错',
+'你更容易被什么打动？|有道理的观点|真诚的情感',
+'评价一个方案时，你更看重？|对人的影响|效率',
+'拒绝别人时，你通常？|直接说|委婉说',
+'谈到公平，你更倾向？|看具体处境|一视同仁',
+'遇到冲突，你更常？|先讲道理|先安抚情绪',
+'选礼物时，你更看重？|有心意|实用',
+'管理中你更强调？|制度明确|照顾感受',
+'看悲剧时，你更容易？|代入难过|分析原因',
+'对朋友有意见，你通常？|直说|看关系再说',
+'合作时你更看重？|氛围融洽|分工清晰',
+'面对规则，你更倾向？|该守规则|可以通融',
+'被夸奖时，你更受用？|夸人好|夸能力',
+'争论时，你更常？|讲证据|讲感受',
+'招聘时，你更看重？|合不合得来|能力',
+'朋友犯错时，你更常？|直接指出|先保护',
+'讨论问题时，你更在意？|关系和谐|观点对错',
+'做决定后，你更常？|理性复盘|在意别人感受',
+// JP 72-93
+'面对任务，你通常？|先计划再动手|边做边调整',
+'你的房间或桌面？|有点乱但找得到|整齐有序',
+'出门旅行，你更倾向？|提前安排行程|说走就走',
+'面对截止日期，你？|最后冲刺|提前完成',
+'你更喜欢？|事情有定论|保留多种可能',
+'做选择时，你更常？|再想想|快速决定',
+'你的日常安排？|比较固定|随性灵活',
+'出门前，你通常？|差不多就走|提前列清单',
+'计划被打乱时，你？|不太舒服|无所谓',
+'购物时，你更常？|逛到哪买哪|列清单',
+'面对任务清单，你？|爱打勾推进|凭感觉做',
+'你的物品整理习惯？|用后再收|常收拾整齐',
+'面对重要任务，你通常？|提前开始|拖到最后',
+'周末日程，你更喜欢？|留白随缘|排满安排',
+'面对突发变化，你？|提前知道更安心|临场应变',
+'选餐厅时，你通常？|边走边看|提前定好',
+'你的文件管理？|分类归档|堆在一起',
+'面对长期目标，你更常？|看情况调整|分步执行',
+'最后一刻改计划，你？|会烦|能接受',
+'周末你通常？|随缘过|有安排',
+'做出决定后，你？|按计划走|随情况改',
+'收拾行李，你通常？|出发前才收|提前一天'
+];
+
+const QUESTIONS = RAW.map((s,i)=>{const p=s.split('|');return {id:'q'+String(i+1).padStart(3,'0'),q:p[0],a:p[1],b:p[2]};});
+const QMAP = {}; QUESTIONS.forEach(q=>QMAP[q.id]=q);
+function ids(a,b){const r=[];for(let i=a;i<=b;i++)r.push('q'+String(i).padStart(3,'0'));return r;}
+const TIERS = {
+  quick:{ids:[...ids(1,4),...ids(25,28),...ids(49,52),...ids(72,75)]},
+  standard:{ids:[...ids(1,13),...ids(25,37),...ids(49,61),...ids(72,84)]},
+  pro:{ids:ids(1,93)}
+};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let activeIds=[],currentIdx=0,answers={},currentTier='standard',qLocked=false,submitting=false,mathToken='';
+const startPage=document.getElementById('startPage'),quizPage=document.getElementById('quizPage'),adPage=document.getElementById('adPage'),resultPage=document.getElementById('resultPage');
+const progressFill=document.getElementById('progressFill'),progressText=document.getElementById('progressText'),qText=document.getElementById('qText'),optA=document.getElementById('optA'),optB=document.getElementById('optB');
+const mathQuestion=document.getElementById('mathQuestion'),mathInput=document.getElementById('mathInput'),adFeedback=document.getElementById('adFeedback'),submitMathBtn=document.getElementById('submitMathBtn');
+
+function show(p){[startPage,quizPage,adPage,resultPage].forEach(x=>x.classList.add('hide'));p.classList.remove('hide');window.scrollTo(0,0);}
+function startTier(t){currentTier=t;answers={};currentIdx=0;qLocked=false;activeIds=shuffle(TIERS[t].ids.slice());show(quizPage);renderQuestion();}
+function renderQuestion(){
+  const q=QMAP[activeIds[currentIdx]];
+  progressFill.style.width=(currentIdx/activeIds.length*100)+'%';
+  progressText.textContent=(currentIdx+1)+' / '+activeIds.length;
+  qText.textContent=q.q;
+  optA.innerHTML='<span class="tag">A</span>'+q.a;
+  optB.innerHTML='<span class="tag">B</span>'+q.b;
+  qText.classList.remove('q-enter');void qText.offsetWidth;qText.classList.add('q-enter');
+}
+function choose(val){
+  if(qLocked)return;qLocked=true;
+  const qid=activeIds[currentIdx];answers[qid]=val;
+  setTimeout(()=>{currentIdx++;qLocked=false;if(currentIdx>=activeIds.length)showAdGate();else renderQuestion();},160);
+}
+optA.addEventListener('click',()=>choose('a'));optB.addEventListener('click',()=>choose('b'));
+document.querySelectorAll('.tier').forEach(b=>b.addEventListener('click',()=>startTier(b.dataset.tier)));
+
+async function api(payload){
+  const res=await fetch('/.netlify/functions/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.ok)throw new Error(data.error||'请求失败');
+  return data;
+}
+function showAdGate(){show(adPage);loadChallenge();}
+async function loadChallenge(){
+  mathToken='';submitting=false;mathInput.disabled=true;submitMathBtn.disabled=true;
+  mathQuestion.textContent='加载中…';adFeedback.textContent='';
+  try{
+    const data=await api({action:'challenge',tier:currentTier,answers});
+    mathToken=data.token;mathQuestion.textContent=data.question;
+    mathInput.value='';mathInput.disabled=false;submitMathBtn.disabled=false;mathInput.focus();
+  }catch(e){
+    mathQuestion.textContent='加载失败';adFeedback.textContent='网络或服务异常，请刷新重试';
+  }
+}
+async function submitMath(){
+  if(submitting||!mathToken)return;
+  const raw=mathInput.value.trim();
+  if(!raw){adFeedback.textContent='请输入数字';return;}
+  submitting=true;submitMathBtn.disabled=true;adFeedback.textContent='验证中…';
+  try{
+    const data=await api({action:'unlock',tier:currentTier,answers,token:mathToken,mathAnswer:raw});
+    submitting=false;submitMathBtn.disabled=false;renderReport(data.report);
+  }catch(e){
+    submitting=false;await loadChallenge();
+    if(mathToken)adFeedback.textContent='验证未通过，已换一道题，再试试';
+    submitMathBtn.disabled=!mathToken;
+  }
+}
+submitMathBtn.addEventListener('click',submitMath);
+mathInput.addEventListener('keydown',e=>{if(e.key==='Enter')submitMath();});
+document.getElementById('adHomeBtn').addEventListener('click',()=>show(startPage));
+
+function makeAvatar(av){
+  const c1=av[0],c2=av[1],gear=av[2],skin='#fde8d0';
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgav" cx="32%" cy="26%" r="80%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="url(#bgav)"/><circle cx="60" cy="60" r="58" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><text x="60" y="27" font-size="19" text-anchor="middle">${gear}</text><circle cx="60" cy="54" r="17" fill="${skin}"/><path d="M32 108 Q32 74 60 74 Q88 74 88 108 Z" fill="${skin}"/><circle cx="53" cy="52" r="2.6" fill="#1e293b"/><circle cx="67" cy="52" r="2.6" fill="#1e293b"/><circle cx="47" cy="59" r="3" fill="#fca5a5" opacity=".55"/><circle cx="73" cy="59" r="3" fill="#fca5a5" opacity=".55"/><path d="M53 60 Q60 67 67 60" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+}
+function sec(title,html){return `<div class="sec"><h3>${title}</h3>${html}</div>`;}
+function renderReport(r){
+  document.getElementById('avatarWrap').innerHTML=makeAvatar(r.av);
+  const typeEl=document.getElementById('resultType');typeEl.innerHTML='';
+  [...r.type].forEach((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.25+i*.12)+'s';typeEl.appendChild(sp);});
+  document.getElementById('resultName').textContent='「'+r.name+'」';
+  document.getElementById('resultDesc').textContent=r.desc;
+  const extra=document.getElementById('extraReport');extra.innerHTML='';
+  if(r.strengths)extra.innerHTML+=sec('核心优势','<ul>'+r.strengths.map(x=>`<li>${x}</li>`).join('')+'</ul>');
+  if(r.blind)extra.innerHTML+=sec('可能的盲区','<ul>'+r.blind.map(x=>`<li>${x}</li>`).join('')+'</ul>');
+  if(r.work)extra.innerHTML+=sec('工作场景提示',`<p>${r.work}</p>`);
+  if(r.relationship)extra.innerHTML+=sec('关系相处提示',`<p>${r.relationship}</p>`);
+
+  const bars=document.getElementById('dimBars');bars.innerHTML='';
+  r.dims.forEach(d=>{
+    const row=document.createElement('div');row.className='dim-row';
+    row.innerHTML=`<div class="dim-label"><span><b>${d.labelA}</b> ${d.pctA}%</span><span><b>${d.labelB}</b> ${d.pctB}%</span></div><div class="dim-bar"><div class="dim-fill" data-pct="${d.pctA}"></div></div><div class="dim-note">清晰度：${d.clarity} · ${d.note}</div>`;
+    bars.appendChild(row);
+  });
+  document.getElementById('tierWarning').textContent=r.tierWarning;
+  document.getElementById('disclaimer').textContent=r.disclaimer;
+  show(resultPage);
+  setTimeout(()=>{document.querySelectorAll('.dim-fill').forEach(el=>{el.style.width=el.dataset.pct+'%';});},120);
+}
+document.getElementById('againBtn').addEventListener('click',()=>startTier(currentTier));
+document.getElementById('homeBtn').addEventListener('click',()=>show(startPage));
+</script>
+</body>
+</html>
