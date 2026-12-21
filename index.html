@@ -14,7 +14,7 @@ body::after{width:55vw;height:55vw;right:-18vw;bottom:-12vw;background:radial-gr
 @keyframes d1{to{transform:translate(8vw,10vh) scale(1.15)}}
 @keyframes d2{to{transform:translate(-8vw,-8vh) scale(1.2)}}
 .app{width:100%;max-width:480px;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:16px 0}
-.card{background:rgba(22,30,58,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(129,140,248,.28);border-radius:22px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:up .35s ease both}
+.card{background:rgba(22,30,58,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(129,140,248,.28);border-radius:22px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:up .35s ease both}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .brand{text-align:center;font-size:2.1rem;line-height:1;margin-bottom:10px;animation:pop .5s ease both}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
@@ -54,17 +54,23 @@ h1{font-size:1.55rem;margin:0 0 6px;font-weight:800;letter-spacing:1px;text-alig
 .math-input:focus{border-color:#818cf8;box-shadow:0 0 14px rgba(129,140,248,.4)}
 .ad-feedback{color:#f87171;font-size:.88rem;text-align:center;min-height:1.4em;margin-bottom:8px}
 .result-hero{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:8px}
-.avatar-wrap{width:124px;height:124px;border-radius:50%;overflow:hidden;box-shadow:0 0 36px rgba(129,140,248,.45);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+.avatar-wrap{width:136px;height:136px;border-radius:50%;overflow:hidden;box-shadow:0 0 36px rgba(129,140,248,.5);border:2px solid rgba(255,255,255,.15);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+.avatar-wrap.boundary{border-style:dashed;border-color:#f472b6}
 .avatar-wrap svg{display:block;width:100%;height:100%}
-.result-type{display:flex;gap:4px;justify-content:center;font-size:2.8rem;font-weight:900;letter-spacing:2px;margin:6px 0 2px}
+.result-type{display:flex;gap:3px;justify-content:center;font-size:2.3rem;font-weight:900;letter-spacing:1px;margin:6px 0 2px;flex-wrap:wrap}
 .result-type span{background:linear-gradient(180deg,#fff,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent;animation:lp .45s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes lp{from{opacity:0;transform:translateY(18px) scale(.5)}to{opacity:1;transform:translateY(0) scale(1)}}
-.result-name{text-align:center;font-size:1.15rem;color:#e2e8f0;margin-bottom:14px;font-weight:600}
-.result-desc{color:#cbd5e1;font-size:.95rem;line-height:1.8;margin-bottom:18px;background:rgba(15,23,42,.5);border-radius:14px;padding:14px 16px;border-left:3px solid #818cf8}
-.sec{background:rgba(15,23,42,.42);border-radius:14px;padding:12px 14px;margin-bottom:12px}
-.sec h3{margin:0 0 8px;font-size:.92rem;color:#a5b4fc}
-.sec p{margin:0;color:#cbd5e1;font-size:.9rem;line-height:1.7}
+.result-name{text-align:center;font-size:1.1rem;color:#e2e8f0;margin-bottom:4px;font-weight:700}
+.result-meme{text-align:center;font-size:.82rem;color:#f472b6;margin-bottom:12px}
+.tagline{color:#e2e8f0;font-size:1rem;line-height:1.7;font-weight:600;margin-bottom:14px;background:linear-gradient(135deg,rgba(79,70,229,.25),rgba(219,39,119,.15));border-radius:14px;padding:14px 16px;border-left:3px solid #f472b6}
+.boundary-note{background:rgba(244,114,182,.12);border:1px solid rgba(244,114,182,.35);border-radius:12px;padding:10px 12px;color:#fbcfe8;font-size:.82rem;line-height:1.65;margin:10px 0}
+.sec{background:rgba(15,23,42,.45);border:1px solid rgba(129,140,248,.14);border-radius:14px;padding:13px 15px;margin-bottom:12px}
+.sec h3{margin:0 0 8px;font-size:.92rem;color:#a5b4fc;display:flex;align-items:center;gap:6px}
+.sec p{margin:0 0 6px;color:#cbd5e1;font-size:.9rem;line-height:1.75}
+.sec p:last-child{margin-bottom:0}
 .sec ul{margin:0;padding-left:18px;color:#cbd5e1;font-size:.9rem;line-height:1.8}
+.sec li{margin-bottom:4px}
+.sec .k{color:#f472b6;font-weight:600}
 .dim-row{margin-bottom:14px}
 .dim-label{display:flex;justify-content:space-between;font-size:.85rem;color:#94a3b8;margin-bottom:6px}
 .dim-label b{color:#e2e8f0}
@@ -83,9 +89,9 @@ h1{font-size:1.55rem;margin:0 0 6px;font-weight:800;letter-spacing:1px;text-alig
     <h1>MBTI 人格测试</h1>
     <div class="sub">选一个版本 · 题越多越准</div>
     <div class="tiers">
-      <button class="tier" data-tier="quick"><b>极速版 · 16 题</b><span>约 1 分钟 · 方向参考，适合先试试</span></button>
-      <button class="tier" data-tier="standard"><b>标准版 · 52 题</b><span>约 3–4 分钟 · 推荐，多数人选这个</span></button>
-      <button class="tier pro" data-tier="pro"><b>专业版 · 93 题</b><span>约 8–10 分钟 · 更稳更细，报告最全</span></button>
+      <button class="tier" data-tier="quick"><b>极速版 · 20 题</b><span>约 1 分钟 · 每维5题，不会50%对半，方向参考</span></button>
+      <button class="tier" data-tier="standard"><b>标准版 · 52 题</b><span>约 3–4 分钟 · 推荐，每维13题，报告完整</span></button>
+      <button class="tier pro" data-tier="pro"><b>专业版 · 93 题</b><span>约 8–10 分钟 · 对标 Form M 题量结构，深度全解</span></button>
     </div>
     <div class="small">题库参考 MBTI 理论框架自编，非官方版本；结果仅供自我探索与娱乐参考，不作临床诊断。</div>
   </div>
@@ -93,7 +99,7 @@ h1{font-size:1.55rem;margin:0 0 6px;font-weight:800;letter-spacing:1px;text-alig
   <div id="quizPage" class="card hide">
     <div class="progress-wrap">
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="progress-text" id="progressText">1 / 16</div>
+      <div class="progress-text" id="progressText">1 / 20</div>
     </div>
     <div class="q-text" id="qText"></div>
     <button class="option" id="optA"></button>
@@ -118,10 +124,12 @@ h1{font-size:1.55rem;margin:0 0 6px;font-weight:800;letter-spacing:1px;text-alig
     <div class="result-hero">
       <div class="avatar-wrap" id="avatarWrap"></div>
       <div class="result-type" id="resultType"></div>
+      <div class="result-name" id="resultName"></div>
+      <div class="result-meme" id="resultMeme"></div>
     </div>
-    <div class="result-name" id="resultName"></div>
-    <div class="result-desc" id="resultDesc"></div>
-    <div id="extraReport"></div>
+    <div class="tagline" id="tagline"></div>
+    <div class="boundary-note hide" id="boundaryNote"></div>
+    <div id="reportBody"></div>
     <div id="dimBars"></div>
     <div class="notice" id="tierWarning"></div>
     <div class="notice small" id="disclaimer"></div>
@@ -131,9 +139,7 @@ h1{font-size:1.55rem;margin:0 0 6px;font-weight:800;letter-spacing:1px;text-alig
 </div>
 
 <script>
-// 题目只放题干和选项；维度/正反向/计分全在服务端
 const RAW = [
-// EI 1-24
 '参加聚会时，你通常？|主动和陌生人聊天|和熟悉的人待在一起',
 '忙了一周，周末你更想？|在家独处|出去见朋友',
 '在群里讨论问题，你更倾向于？|先说出来再想|想清楚再说',
@@ -158,7 +164,6 @@ const RAW = [
 '进入陌生群聊，你通常？|先冒泡|潜水观察',
 '情绪低落时，你更想？|独处充电|出去见人',
 '社交活动结束后，你通常？|还很兴奋|感到疲惫',
-// SN 25-48
 '学习新东西时，你更关注？|具体步骤和细节|整体概念和原理',
 '你更相信？|直觉和灵感|亲眼所见的事实',
 '做事时你更倾向于？|按已有方法做|尝试新方法',
@@ -183,7 +188,6 @@ const RAW = [
 '看一件事，你更常问？|怎么做|为什么',
 '做手工时，你更常？|按图做|自己改',
 '理解别人时，你更看？|表面行为|深层动机',
-// TF 49-71
 '做决定时你更看重？|逻辑和利弊|感受和影响',
 '朋友向你倾诉，你更常？|先安慰他|帮他想办法',
 '别人不同意你时，你更倾向？|讲道理争清楚|照顾气氛不争论',
@@ -207,7 +211,6 @@ const RAW = [
 '朋友犯错时，你更常？|直接指出|先保护',
 '讨论问题时，你更在意？|关系和谐|观点对错',
 '做决定后，你更常？|理性复盘|在意别人感受',
-// JP 72-93
 '面对任务，你通常？|先计划再动手|边做边调整',
 '你的房间或桌面？|有点乱但找得到|整齐有序',
 '出门旅行，你更倾向？|提前安排行程|说走就走',
@@ -236,7 +239,7 @@ const QUESTIONS = RAW.map((s,i)=>{const p=s.split('|');return {id:'q'+String(i+1
 const QMAP = {}; QUESTIONS.forEach(q=>QMAP[q.id]=q);
 function ids(a,b){const r=[];for(let i=a;i<=b;i++)r.push('q'+String(i).padStart(3,'0'));return r;}
 const TIERS = {
-  quick:{ids:[...ids(1,4),...ids(25,28),...ids(49,52),...ids(72,75)]},
+  quick:{ids:[...ids(1,5),...ids(25,29),...ids(49,53),...ids(72,76)]},
   standard:{ids:[...ids(1,13),...ids(25,37),...ids(49,61),...ids(72,84)]},
   pro:{ids:ids(1,93)}
 };
@@ -302,29 +305,75 @@ submitMathBtn.addEventListener('click',submitMath);
 mathInput.addEventListener('keydown',e=>{if(e.key==='Enter')submitMath();});
 document.getElementById('adHomeBtn').addEventListener('click',()=>show(startPage));
 
-function makeAvatar(av){
-  const c1=av[0],c2=av[1],gear=av[2],skin='#fde8d0';
-  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgav" cx="32%" cy="26%" r="80%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="url(#bgav)"/><circle cx="60" cy="60" r="58" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><text x="60" y="27" font-size="19" text-anchor="middle">${gear}</text><circle cx="60" cy="54" r="17" fill="${skin}"/><path d="M32 108 Q32 74 60 74 Q88 74 88 108 Z" fill="${skin}"/><circle cx="53" cy="52" r="2.6" fill="#1e293b"/><circle cx="67" cy="52" r="2.6" fill="#1e293b"/><circle cx="47" cy="59" r="3" fill="#fca5a5" opacity=".55"/><circle cx="73" cy="59" r="3" fill="#fca5a5" opacity=".55"/><path d="M53 60 Q60 67 67 60" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
-}
 function sec(title,html){return `<div class="sec"><h3>${title}</h3>${html}</div>`;}
-function renderReport(r){
-  document.getElementById('avatarWrap').innerHTML=makeAvatar(r.av);
-  const typeEl=document.getElementById('resultType');typeEl.innerHTML='';
-  [...r.type].forEach((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.25+i*.12)+'s';typeEl.appendChild(sp);});
-  document.getElementById('resultName').textContent='「'+r.name+'」';
-  document.getElementById('resultDesc').textContent=r.desc;
-  const extra=document.getElementById('extraReport');extra.innerHTML='';
-  if(r.strengths)extra.innerHTML+=sec('核心优势','<ul>'+r.strengths.map(x=>`<li>${x}</li>`).join('')+'</ul>');
-  if(r.blind)extra.innerHTML+=sec('可能的盲区','<ul>'+r.blind.map(x=>`<li>${x}</li>`).join('')+'</ul>');
-  if(r.work)extra.innerHTML+=sec('工作场景提示',`<p>${r.work}</p>`);
-  if(r.relationship)extra.innerHTML+=sec('关系相处提示',`<p>${r.relationship}</p>`);
+function ul(arr){return '<ul>'+arr.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
 
-  const bars=document.getElementById('dimBars');bars.innerHTML='';
+function renderReport(r){
+  const avWrap=document.getElementById('avatarWrap');
+  avWrap.className='avatar-wrap'+(r.isBoundary?' boundary':'');
+  avWrap.innerHTML=r.avatarSvg||'';
+
+  const typeEl=document.getElementById('resultType');typeEl.innerHTML='';
+  const chars=r.typeDisplay.split('');
+  chars.forEach((ch,i)=>{
+    const sp=document.createElement('span');
+    sp.textContent=ch;
+    sp.style.animationDelay=(0.2+i*.08)+'s';
+    if(ch==='·'){sp.style.color='#64748b';sp.style.webkitTextFillColor='#64748b';}
+    typeEl.appendChild(sp);
+  });
+
+  document.getElementById('resultName').textContent='「'+r.name+'」'+(r.isBoundary?'（参考倾向）':'');
+  document.getElementById('resultMeme').textContent='外号：'+r.meme;
+  document.getElementById('tagline').textContent=r.tagline;
+
+  const bn=document.getElementById('boundaryNote');
+  if(r.boundaryNote){bn.textContent=r.boundaryNote;bn.classList.remove('hide');}else{bn.classList.add('hide');}
+
+  let html='';
+  html+=sec('⚡ 核心张力：表面 vs 内核',
+    `<p><span class="k">别人看到：</span>${r.tension.surface}</p>`+
+    `<p><span class="k">你自己知道：</span>${r.tension.inner}</p>`
+  );
+  html+=sec('💬 你可能从没说过的话', ul(r.voices));
+  html+=sec('🎯 日常高精度切片',
+    r.slices.map(s=>`<p><span class="k">${s.k}：</span>${s.v}</p>`).join('')
+  );
+  html+=sec('⚠️ 天赋如何反噬', ul(r.backfire));
+
+  if(r.tier!=='quick'){
+    html+=sec('🌊 压力分级警报',
+      `<p><span class="k">轻度耗竭：</span>${r.stress.mild}</p>`+
+      (r.tier==='pro'?`<p><span class="k">重度压力（劣势功能接管）：</span>${r.stress.heavy}</p>`:'')+
+      `<p><span class="k">急救方向：</span>${r.stress.aid}</p>`
+    );
+    html+=sec('🤝 关系说明书',
+      `<p><span class="k">容易被误解：</span>${r.rel.misunderstood}</p>`+
+      `<p><span class="k">真正需要：</span>${r.rel.need}</p>`+
+      `<p><span class="k">可用话术：</span></p>`+ul(r.rel.scripts)
+    );
+    html+=sec('🧭 工作与能量处方',
+      `<p><span class="k">心流环境：</span>${r.work.flow}</p>`+
+      `<p><span class="k">毒环境：</span>${r.work.toxic}</p>`+
+      `<p><span class="k">充电方式：</span>${r.work.recharge}</p>`
+    );
+    html+=sec('🛠 可选微调建议（不是处方，不保证结果）', ul(r.tips));
+  }else{
+    html+=sec('💡 想要更准更全？',
+      '<p>极速版每维只有 5 题，只适合看方向。若想了解压力警报、关系话术、工作能量与微调建议，可升级标准版（52题）或专业版（93题）。</p>'
+    );
+  }
+
+  document.getElementById('reportBody').innerHTML=html;
+
+  const bars=document.getElementById('dimBars');bars.innerHTML='<div class="sec"><h3>📊 四维度倾向</h3><div id="dimInner"></div></div>';
+  const inner=document.getElementById('dimInner');
   r.dims.forEach(d=>{
     const row=document.createElement('div');row.className='dim-row';
     row.innerHTML=`<div class="dim-label"><span><b>${d.labelA}</b> ${d.pctA}%</span><span><b>${d.labelB}</b> ${d.pctB}%</span></div><div class="dim-bar"><div class="dim-fill" data-pct="${d.pctA}"></div></div><div class="dim-note">清晰度：${d.clarity} · ${d.note}</div>`;
-    bars.appendChild(row);
+    inner.appendChild(row);
   });
+
   document.getElementById('tierWarning').textContent=r.tierWarning;
   document.getElementById('disclaimer').textContent=r.disclaimer;
   show(resultPage);
